@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LedGame77</title>
+  <style>
+    :root{
+      --bg:#0b1f33;
+      --panel:#111827;
+      --text:#ffffff;
+      --muted:#cbd5e1;
+      --football:#1db954;
+      --football2:#2d6cdf;
+      --fight:#ff2d2d;
+      --fight2:#8a2be2;
+      --shadow:0 12px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,var(--bg),#050b12);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .app{
+      width:min(920px,100%);
+      background:rgba(17,24,39,.92);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .top{padding:22px 18px 12px;text-align:center}
+    .title{font-size:42px;margin:0;letter-spacing:1px}
+    .subtitle{margin:8px 0 0;color:var(--muted);font-size:16px}
+    .home{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      padding:18px;
+    }
+    .card{
+      border-radius:22px;
+      padding:22px;
+      min-height:320px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      border:1px solid rgba(255,255,255,.1);
+    }
+    .football{background:linear-gradient(180deg,rgba(29,185,84,.18),rgba(45,108,223,.12))}
+    .fight{background:linear-gradient(180deg,rgba(255,45,45,.14),rgba(138,43,226,.15))}
+    .badge{
+      display:inline-block;
+      font-size:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      margin-bottom:14px;
+      background:rgba(255,255,255,.12);
+      width:max-content;
+    }
+    h2{margin:0 0 8px;font-size:30px}
+    p{margin:0;color:var(--muted);line-height:1.5;font-size:15px}
+    .art{font-size:64px;margin:22px 0;line-height:1}
+    .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+    button{
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      border-radius:16px;
+      padding:15px 18px;
+      color:#fff;
+      font-size:16px;
+    }
+    .startFootball{background:var(--football)}
+    .startFight{background:var(--fight)}
+    .secondary{background:rgba(255,255,255,.12)}
+    .game{display:none;padding:18px;min-height:520px}
+    .game.active{display:block}
+    .hud{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      margin-bottom:16px;flex-wrap:wrap;
+    }
+    .pill{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px}
+    .field,.arena{
+      min-height:340px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:20px;border:1px solid rgba(255,255,255,.08)
+    }
+    .field{background:linear-gradient(180deg,#164d25,#0f3b1c)}
+    .arena{background:linear-gradient(180deg,#151515,#070707)}
+    .centerbox{max-width:520px}
+    .big{font-size:42px;margin:0 0 8px}
+    .meter{height:18px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin:10px 0 16px}
+    .fill{height:100%;width:50%;border-radius:999px;background:linear-gradient(90deg,var(--football),var(--football2))}
+    .fillFight{background:linear-gradient(90deg,var(--fight),var(--fight2));width:50%}
+    .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    .controls button{padding:16px 10px;background:rgba(255,255,255,.12);font-size:15px}
+    .controls .main{background:linear-gradient(90deg,var(--football),var(--football2))}
+    .controls .mainFight{background:linear-gradient(90deg,var(--fight),var(--fight2))}
+    .result{display:none;margin-top:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,.08)}
+    .result.show{display:block}
+    .footer{padding:0 18px 18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:760px){
+      .home{grid-template-columns:1fr}
+      .title{font-size:34px}
+      .big{font-size:34px}
+      .controls{grid-template-columns:1fr 1fr}
+      .controls button:last-child{grid-column:1 / -1}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <h1 class="title">LedGame77</h1>
+      <p class="subtitle">Tap to start — football and fighting in one app</p>
+    </div>
+
+    <div id="home" class="home">
+      <div class="card football">
+        <div>
+          <div class="badge">FOOTBALL MODE</div>
+          <h2>Tap to Play Football</h2>
+          <p>Quick match, simple controls, green pitch style, and score goals.</p>
+          <div class="art">⚽</div>
+        </div>
+        <div class="btnrow">
+          <button class="startFootball" onclick="startFootball()">Start Football</button>
+          <button class="secondary" onclick="showInfo('football')">Info</button>
+        </div>
+      </div>
+
+      <div class="card fight">
+        <div>
+          <div class="badge">FIGHTING MODE</div>
+          <h2>Tap to Start Fight</h2>
+          <p>One-on-one battle, health bars, neon arena, and knockout action.</p>
+          <div class="art">🥊</div>
+        </div>
+        <div class="btnrow">
+          <button class="startFight" onclick="startFight()">Start Fight</button>
+          <button class="secondary" onclick="showInfo('fight')">Info</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="footballGame" class="game">
+      <div class="hud">
+        <div class="pill">LedGame77 • Football</div>
+        <div class="pill">Score: <span id="fScore">0</span></div>
+        <div class="pill">Time: <span id="fTime">30</span>s</div>
+      </div>
+      <div class="field">
+        <div class="centerbox">
+          <div class="big">⚽ Football Match</div>
+          <p>Tap Shoot to score, Pass to build play, and Sprint to move fast.</p>
+          <div class="meter"><div id="fBall" class="fill"></div></div>
+          <div class="controls">
+            <button onclick="footballAction('Pass')">Pass</button>
+            <button class="main" onclick="footballAction('Shoot')">Shoot</button>
+            <button onclick="footballAction('Sprint')">Sprint</button>
+            <button onclick="footballAction('Tackle')">Tackle</button>
+            <button onclick="footballAction('Save')">Save</button>
+            <button onclick="backHome()">Back</button>
+          </div>
+          <div id="fResult" class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fightGame" class="game">
+      <div class="hud">
+        <div class="pill">LedGame77 • Fighting</div>
+        <div class="pill">Round: <span id="rRound">1</span></div>
+        <div class="pill">KO Meter: <span id="koMeter">0</span>%</div>
+      </div>
+      <div class="arena">
+        <div class="centerbox">
+          <div class="big">🥊 Fighting Match</div>
+          <p>Use Punch, Kick, Block, and Special to win the round.</p>
+          <div class="meter"><div id="hBar" class="fill fillFight"></div></div>
+          <div class="controls">
+            <button onclick="fightAction('Punch')">Punch</button>
+            <button class="mainFight" onclick="fightAction('Kick')">Kick</button>
+            <button onclick="fightAction('Block')">Block</button>
+            <button onclick="fightAction('Special')">Special</button>
+            <button onclick="fightAction('Dodge')">Dodge</button>
+            <button onclick="backHome()">Back</button>
+          </div>
+          <div id="fightResult" class="result"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Prototype web version of LedGame77</div>
+  </div>
+
+<script>
+  let fScore = 0, fTime = 30, fightHP = 50, round = 1, fTimer, fightTimer;
+
+  function startFootball(){
+    home.style.display = 'none';
+    footballGame.classList.add('active');
+    fightGame.classList.remove('active');
+    clearInterval(fTimer); clearInterval(fightTimer);
+    fScore = 0; fTime = 30;
+    fBall.style.width = '35%';
+    fScoreEl.textContent = fScore;
+    fTimeEl.textContent = fTime;
+    fResult.classList.remove('show');
+    fTimer = setInterval(()=>{
+      fTime--;
+      fTimeEl.textContent = fTime;
+      if(fTime <= 0){
+        clearInterval(fTimer);
+        showGameResult('fResult', `Full time! You scored ${fScore} goal${fScore===1?'':'s'}.`);
+      }
+    },1000);
+  }
+
+  function startFight(){
+    home.style.display = 'none';
+    fightGame.classList.add('active');
+    footballGame.classList.remove('active');
+    clearInterval(fTimer); clearInterval(fightTimer);
+    fightHP = 50; round = 1;
+    rRound.textContent = round;
+    koMeter.textContent = 0;
+    hBar.style.width = '50%';
+    fightResult.classList.remove('show');
+    fightTimer = setInterval(()=>{
+      fightHP = Math.max(0, fightHP - 2);
+      hBar.style.width = fightHP + '%';
+      koMeter.textContent = 100 - fightHP;
+      if(fightHP <= 0){
+        clearInterval(fightTimer);
+        showGameResult('fightResult', `Knockout! You won Round ${round}.`);
+      }
+    },1000);
+  }
+
+  function footballAction(a){
+    if(fTime<=0) return;
+    if(a === 'Shoot') fScore += 1;
+    fScoreEl.textContent = fScore;
+    fBall.style.width = Math.min(100, 35 + fScore * 8) + '%';
+  }
+
+  function fightAction(a){
+    if(fightHP<=0) return;
+    if(a === 'Punch') fightHP = Math.max(0, fightHP - 8);
+    if(a === 'Kick') fightHP = Math.max(0, fightHP - 10);
+    if(a === 'Block') fightHP = Math.max(0, fightHP - 1);
+    if(a === 'Special') fightHP = Math.max(0, fightHP - 18);
+    if(a === 'Dodge') fightHP = Math.max(0, fightHP - 2);
+    hBar.style.width = fightHP + '%';
+    koMeter.textContent = 100 - fightHP;
+    if(fightHP <= 0){
+      clearInterval(fightTimer);
+      showGameResult('fightResult', `Knockout! You won Round ${round}.`);
+    }
+  }
+
+  function backHome(){
+    clearInterval(fTimer); clearInterval(fightTimer);
+    home.style.display = 'grid';
+    footballGame.classList.remove('active');
+    fightGame.classList.remove('active');
+  }
+
+  function showInfo(mode){
+    alert(mode === 'football'
+      ? 'Football Mode: tap Start Football to play a simple goal-scoring match.'
+      : 'Fighting Mode: tap Start Fight to enter a simple knockout battle.');
+  }
+
+  function showGameResult(id, text){
+    const el = document.getElementById(id);
+    el.textContent = text + ' Tap Back to return home.';
+    el.classList.add('show');
+  }
+</script>
+</body>
+  </html>
